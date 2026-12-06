@@ -1,6 +1,6 @@
 # QuietSpot
 
-**Avtor:** Ime Priimek (4.TR)
+**Avtor:** Maj Kralj in Filip Kranjcan
 **Predmet:** Računalniški produkti in storitve
 
 ## Opis
