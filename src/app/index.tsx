@@ -1,5 +1,6 @@
 import { Link } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ZemljevidLokacij, { Lokacija } from '../components/zemljevid-lokacij';
 import { colors, spacing } from '../theme';
 
@@ -10,17 +11,22 @@ const lokacije: Lokacija[] = [
 ];
 
 export default function Domov() {
+  const insets = useSafeAreaInsets();
+
   return (
     <View style={styles.container}>
       <ZemljevidLokacij lokacije={lokacije} />
-      <Link href="/podrobnosti" style={styles.povezava}>
-        Na podrobnosti
-      </Link>
+      <View style={[styles.spodaj, { paddingBottom: spacing.m + insets.bottom }]}>
+        <Link href="/podrobnosti" style={styles.povezava}>
+          Na podrobnosti
+        </Link>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
-  povezava: { color: colors.primary, padding: spacing.m, fontSize: 16 },
+  spodaj: { padding: spacing.m, backgroundColor: colors.card },
+  povezava: { color: colors.primary, fontSize: 16 },
 });
