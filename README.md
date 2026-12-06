@@ -1,56 +1,58 @@
-# Welcome to your Expo app 👋
+# QuietSpot
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Avtor:** Ime Priimek (4.TR)
+**Predmet:** Računalniški produkti in storitve
 
-## Get started
+## Opis
 
-1. Install dependencies
+QuietSpot je mobilna aplikacija, ki uporabnikom pomaga najti mirne kavarne in druge prostore, primerne za učenje ali delo. Na interaktivnem zemljevidu so prikazane lokacije, ob izbiri pa aplikacija pokaže najpomembnejše podatke: kako glasen je prostor, koliko vtičnic je na voljo in druge koristne informacije.
 
-   ```bash
-   npm install
-   ```
+Aplikacija je namenjena dijakom, študentom in vsem, ki iščejo tih kotiček za delo.
 
-2. Start the app
+## Funkcionalnosti
 
-   ```bash
-   npx expo start
-   ```
+- Interaktiven zemljevid z označbami tihih lokacij
+- Prikaz informacij o izbrani lokaciji (ime, opis, raven hrupa)
+- Podatki o številu vtičnic
+- Navigacija med začetnim zaslonom in zaslonom s podrobnostmi
+- Ponovno uporabna komponenta za prikaz lokacij
 
-In the output, you'll find options to open the app in a
+Podatki o lokacijah so za zdaj primeri, vpisani v kodo.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Uporabljene tehnologije
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- React Native
+- Expo in Expo Router (navigacija)
+- TypeScript
+- react-native-maps (zemljevid)
 
-## Get a fresh project
+## Struktura projekta
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+├── app/                 # zasloni in navigacija
+│   ├── _layout.tsx
+│   ├── index.tsx
+│   └── podrobnosti.tsx
+├── components/          # ponovno uporabne komponente
+│   └── zemljevid-lokacij.tsx
+├── utils/               # pomožne funkcije
+└── theme.ts             # barve in skupni slogi
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Zagon projekta
 
-### Other setup steps
+Potrebujete: [Node.js](https://nodejs.org) (LTS), [Git](https://git-scm.com) in aplikacijo **Expo Go** na telefonu.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+1. Kloniraj repozitorij:
+   `git clone https://github.com/MajKralj/QuietSpot.git`
+2. Pojdi v mapo projekta:
+   `cd QuietSpot`
+3. Namesti odvisnosti:
+   `npm install`
+4. Zaženi projekt:
+   `npx expo start`
+5. Na telefonu odpri **Expo Go** in skeniraj QR-kodo iz terminala.
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Telefon in računalnik morata biti v istem omrežju. Če povezava ne deluje, uporabi:
+`npx expo start --tunnel`
